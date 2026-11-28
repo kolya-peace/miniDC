@@ -89,7 +89,6 @@ resource "proxmox_virtual_environment_container" "my_lxc" {
     architecture = "amd64"
     cores        = 4
     limit        = 0
-    units        = 0
   }
   disk {
     acl           = false
@@ -111,8 +110,7 @@ resource "proxmox_virtual_environment_container" "my_lxc" {
     hostname   = "gitlab"
     ip_config {
       ipv4 {
-        address = "192.168.123.26/24"
-        gateway = "192.168.123.1"
+        address = "dhcp"
       }
     }
   }
