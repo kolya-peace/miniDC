@@ -259,7 +259,7 @@ resource "proxmox_virtual_environment_vm" "linux_vms" {
       size         = each.value.disk
     }
   network_device {
-    bridge = "vmbr103"
+    bridge = "vmbr102"
     model = "virtio"
     vlan_id = each.value.vlan
   }
