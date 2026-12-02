@@ -144,35 +144,9 @@ resource "proxmox_virtual_environment_vm" "OPNsense" {
   hook_script_file_id                  = null
   keyboard_layout                      = "en-us"
   kvm_arguments                        = null
-  mac_addresses                        = ["BC:24:11:60:89:42", "BC:24:11:45:16:36"]
   machine                              = null
   migrate                              = false
   name                                 = "OPNsense"
-  network_device = [{
-    bridge       = "vmbr101"
-    disconnected = false
-    firewall     = false
-    enabled = true
-    mac_address  = "BC:24:11:60:89:42"
-    model        = "e1000"
-    mtu          = 0
-    queues       = 0
-    rate_limit   = 0
-    trunks       = ""
-    vlan_id      = 0
-    }, {
-    bridge       = "vmbr102"
-    disconnected = false
-    enabled      = true
-    firewall     = false
-    mac_address  = "BC:24:11:45:16:36"
-    model        = "virtio"
-    mtu          = 0
-    queues       = 0
-    rate_limit   = 0
-    trunks       = ""
-    vlan_id      = 0
-  }]
   node_name           = "home-server"
   on_boot             = false
   pool_id             = null
@@ -237,6 +211,14 @@ resource "proxmox_virtual_environment_vm" "OPNsense" {
   operating_system {
     type = "l26"
   }
+  agent {
+    enabled = true
+    wait_for_ip {
+    disabled = true
+    }
+  }
+
+
 }
 
 resource "proxmox_virtual_environment_vm" "linux_vms" {
@@ -282,6 +264,23 @@ resource "proxmox_virtual_environment_vm" "linux_vms" {
     }
   }  
 }
+resource "proxmox_cloned_vm" "dc02" {
+  tags = ["dc", "terraform"]
+  clone = {
+    source_vm_id = 3000
+    full = false
+  }
+  name      = "dc02"
+  id     = 510
+  node_name = "home-server"
+  network = {
+    net0 = {
+      bridge = "vmbr102"
+      model = "virtio"
+      tag = 20
+    }
+  }
+}
 resource "proxmox_cloned_vm" "dc01" {
   tags = ["dc", "terraform"]
   clone = {
@@ -289,11 +288,11 @@ resource "proxmox_cloned_vm" "dc01" {
     full = false
   }
   name      = "dc01"
-  id     = 510
+  id     = 509
   node_name = "home-server"
   network = {
     net0 = {
-      bridge = "vmbr103"
+      bridge = "vmbr102"
       model = "virtio"
       tag = 20
     }
