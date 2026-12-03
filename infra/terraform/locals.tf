@@ -17,4 +17,6 @@ locals {
   firewalls = yamldecode(
     file("${path.module}/../definitions/opnsense.yaml")
   ).firewalls
+
+  opnsense_vm = local.firewall.opnsense
 }

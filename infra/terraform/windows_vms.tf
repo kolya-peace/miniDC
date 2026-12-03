@@ -29,5 +29,8 @@ resource "proxmox_cloned_vm" "windows_vms" {
   # as in the original resources. Their catalog values are not overrides.
   lifecycle {
     prevent_destroy = true
+    ignore_changes = [
+    clone.full,
+  ]
   }
 }
