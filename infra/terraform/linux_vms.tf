@@ -46,7 +46,7 @@ resource "proxmox_virtual_environment_vm" "linux_vms" {
 
     user_account {
       username = each.value.initialization.username
-      keys     = [trimspace(var.ssh_public_key)]
+      keys     = [trimspace(file(var.ssh_public_key))]
     }
   }
 
