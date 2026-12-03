@@ -1,0 +1,49 @@
+proxmox_network_linux_bridge.vmbr103: Refreshing state... [id=home-server:vmbr103]
+proxmox_network_linux_bridge.vmbr101: Refreshing state... [id=home-server:vmbr101]
+proxmox_network_linux_bridge.vmbr102: Refreshing state... [id=home-server:vmbr102]
+proxmox_cloned_vm.dc01: Refreshing state... [name=dc01]
+proxmox_cloned_vm.dc02: Refreshing state... [name=dc02]
+proxmox_virtual_environment_container.my_lxc: Refreshing state... [id=101]
+proxmox_virtual_environment_vm.OPNsense: Refreshing state... [id=502]
+proxmox_virtual_environment_vm.linux_vms["cl-lin01"]: Refreshing state... [id=520]
+proxmox_virtual_environment_vm.linux_vms["ans01"]: Refreshing state... [id=511]
+proxmox_virtual_environment_vm.linux_vms["srv-lnx01"]: Refreshing state... [id=512]
+proxmox_network_linux_vlan.vlan20: Refreshing state... [id=home-server:vmbr103.20]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # proxmox_virtual_environment_vm.OPNsense has changed
+  ~ resource "proxmox_virtual_environment_vm" "OPNsense" {
+        id                                   = "502"
+        name                                 = "OPNsense"
+        tags                                 = [
+            "dc",
+        ]
+        # (36 unchanged attributes hidden)
+
+      ~ agent {
+            # (4 unchanged attributes hidden)
+
+          ~ wait_for_ip {
+              + cidrs      = []
+              + interfaces = []
+                # (3 unchanged attributes hidden)
+            }
+        }
+
+        # (5 unchanged blocks hidden)
+    }
+
+
+This is a refresh-only plan, so Terraform will not take any actions to undo
+these. If you were expecting these changes then you can apply this plan to
+record the updated values in the Terraform state without changing any remote
+objects.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
