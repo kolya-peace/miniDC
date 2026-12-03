@@ -1,4 +1,10 @@
-*.tfvars
+.terraform/
 *.tfstate
 *.tfstate.*
-.terraform/
+*.tfplan
+*.tfvars
+*.auto.tfvars
+crash.log
+crash.*.log
+
+
