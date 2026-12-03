@@ -11,7 +11,7 @@ windows:
       disk: 60
     clone:
       source_vmid: 3000
-      full: true
+      full: false
     interfaces:
       net0:
         model: virtio
@@ -19,7 +19,7 @@ windows:
         vlan: 20
         ipv4:
           mode: guest_managed
-          address: null
+          address: 10.10.20.201/24
           gateway: 10.10.20.1
     agent:
       enabled: true
@@ -46,7 +46,7 @@ windows:
         vlan: 20
         ipv4:
           mode: guest_managed
-          address: null
+          address: 10.10.20.201/24
           gateway: 10.10.20.1
     agent:
       enabled: true
