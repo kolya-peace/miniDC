@@ -15,7 +15,6 @@ resource "proxmox_cloned_vm" "windows_vms" {
 
   clone = {
     source_vm_id = each.value.clone.source_vmid
-    full         = each.value.clone.full
   }
 
   network = {

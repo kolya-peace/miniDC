@@ -15,7 +15,7 @@ moved {
 
 moved {
   from = proxmox_virtual_environment_vm.OPNsense
-  to   = proxmox_virtual_environment_vm.opnsense_vms["opnsense"]
+  to   = proxmox_virtual_environment_vm.opnsense
 }
 
 moved {
