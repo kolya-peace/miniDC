@@ -18,5 +18,5 @@ locals {
     file("${path.module}/../definitions/opnsense.yaml")
   ).firewalls
 
-  opnsense_vm = local.firewall.opnsense
+  opnsense_vm = local.firewalls.opnsense
 }
