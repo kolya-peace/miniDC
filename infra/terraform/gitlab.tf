@@ -1,23 +1,30 @@
-resource "proxmox_virtual_environment_container" "my_lxc" {
+resource "proxmox_virtual_environment_container" "containers" {
+  for_each = {
+    for name, container in local.containers : name => container
+    if container.managed_by == "terraform"
+  }
+
+  vm_id = each.value.vmid
+
   delete_unreferenced_disks_on_destroy = false
   description                          = null
   environment_variables                = {}
   hook_script_file_id                  = null
   migrate                              = false
-  node_name                            = "home-server"
+  node_name                            = each.value.node
   pool_id                              = null
   protection                           = false
-  purge_on_destroy                     = true
+  purge_on_destroy                     = false
   start_on_boot                        = false
   started                              = true
-  tags                                 = []
+  tags                                 = each.value.tags
   template                             = false
   timeout_clone                        = 1800
   timeout_create                       = 1800
   timeout_delete                       = 60
   timeout_migrate                      = 1800
   timeout_update                       = 1800
-  unprivileged                         = true
+  unprivileged                         = each.value.unprivileged
   console {
     enabled   = true
     tty_count = 2
@@ -25,50 +32,55 @@ resource "proxmox_virtual_environment_container" "my_lxc" {
   }
   cpu {
     architecture = "amd64"
-    cores        = 4
+    cores        = each.value.resources.cores
     limit        = 0
   }
   disk {
     acl           = false
-    datastore_id  = "local"
+    datastore_id  = each.value.storage.datastore
     mount_options = []
     quota         = false
     replicate     = true
-    size          = 16
+    size          = each.value.resources.disk
   }
   features {
     fuse    = false
     keyctl  = false
     mknod   = false
     mount   = []
-    nesting = true
+    nesting = each.value.features.nesting
   }
   initialization {
     entrypoint = null
-    hostname   = "gitlab"
+    hostname   = each.value.initialization.hostname
     ip_config {
       ipv4 {
-        address = "dhcp"
+        address = each.value.interfaces.eth0.ipv4.address
+        gateway = each.value.interfaces.eth0.ipv4.gateway
       }
     }
   }
   memory {
-    dedicated = 6144
-    swap      = 4096
+    dedicated = each.value.resources.mem
+    swap      = each.value.resources.swap
   }
   network_interface {
-    bridge       = "vmbr1"
+    bridge       = each.value.interfaces.eth0.bridge
     enabled      = true
-    firewall     = true
+    firewall     = each.value.interfaces.eth0.firewall
     host_managed = false
-    mac_address  = "BC:24:11:7D:99:9D"
+    mac_address  = each.value.interfaces.eth0.mac_address
     mtu          = 0
     name         = "eth0"
     rate_limit   = 0
-    vlan_id      = 0
+    vlan_id      = each.value.interfaces.eth0.vlan
   }
   operating_system {
-    template_file_id = ""
-    type             = "debian"
+    template_file_id = each.value.operating_system.template_file_id
+    type             = each.value.operating_system.type
+  }
+
+  lifecycle {
+    prevent_destroy = true
   }
 }

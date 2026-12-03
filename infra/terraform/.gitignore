@@ -8,3 +8,6 @@ crash.log
 crash.*.log
 
 
+
+tfplan
+terraform-refresh-plan.txt
