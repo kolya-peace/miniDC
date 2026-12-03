@@ -1,0 +1,32 @@
+containers:
+  gitlab:
+    vmid: 101
+    node: home-server
+    os: debian
+    role: gitlab
+    managed_by: terraform
+
+    unprivileged: true
+
+    resources:
+      cores: 4
+      mem: 6144
+      disk: 16
+      swap: 4096
+
+    storage:
+      datastore: local
+
+    features:
+      nesting: true
+
+    initialization:
+      hostname: gitlab
+
+    interfaces:
+      eth0:
+        firewall: true
+        mac_address: "BC:24:11:7D:99:9D"
+
+    tags:
+      - dc

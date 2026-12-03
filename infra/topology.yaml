@@ -1,0 +1,127 @@
+schema_version: 1
+
+nodes:
+  home-server:
+    platform: proxmox
+
+bridges:
+  vmbr101:
+    node: home-server
+    role: wan_transit
+    vlan_aware: true
+    managed_by: terraform
+    address: 172.16.0.254/24
+
+  vmbr102:
+    node: home-server
+    role: production_trunk
+    vlan_aware: true
+    managed_by: terraform
+
+  vmbr103:
+    node: home-server
+    role: experimental
+    vlan_aware: true
+    managed_by: terraform
+
+networks:
+  wan_transit:
+    bridge: vmbr101
+    vlan: null
+    cidr: 172.16.0.0/24
+    gateway: 172.16.0.254
+
+  management:
+    bridge: vmbr102
+    vlan: 10
+    cidr: 10.10.10.0/28
+    gateway: 10.10.10.1
+
+  servers:
+    bridge: vmbr102
+    vlan: 20
+    cidr: 10.10.20.0/24
+    gateway: 10.10.20.1
+
+  users:
+    bridge: vmbr102
+    vlan: 80
+    cidr: 10.10.80.0/24
+    gateway: 10.10.80.1
+
+hosts:
+  ans01:
+    kind: vm
+    interfaces:
+      net0:
+        network: servers
+        ipv4:
+          mode: static
+          address: 10.10.20.20/24
+
+  srv-lnx01:
+    kind: vm
+    interfaces:
+      net0:
+        network: servers
+        ipv4:
+          mode: static
+          address: 10.10.20.21/24
+
+  cl-lin01:
+    kind: vm
+    interfaces:
+      net0:
+        network: users
+        ipv4:
+          mode: dhcp
+
+  dc01:
+    kind: vm
+    interfaces:
+      net0:
+        network: servers
+        ipv4:
+          mode: guest_managed
+
+  dc02:
+    kind: vm
+    interfaces:
+      net0:
+        network: servers
+        ipv4:
+          mode: guest_managed
+
+  gitlab:
+    kind: lxc
+    interfaces:
+      eth0:
+        bridge: vmbr102
+        ipv4:
+          mode: dhcp
+
+  opnsense:
+    kind: vm
+    interfaces:
+      net0:
+        network: wan_transit
+        ipv4:
+          mode: guest_managed
+          address: 172.16.0.1/24
+
+      net1:
+        bridge: vmbr102
+        mode: trunk
+        networks:
+          - management
+          - servers
+          - users
+
+  grafana:
+    kind: vm
+
+  zabbix:
+    kind: vm
+
+  gns3:
+    kind: vm

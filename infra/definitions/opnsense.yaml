@@ -1,0 +1,37 @@
+opnsense:
+  vmid: 502
+  node: home-server
+  name: OPNsense
+  role: firewall
+  managed_by: terraform
+
+  resources:
+    cores: 2
+    mem: 2048
+    disk: 12
+
+  cpu:
+    type: x86-64-v2-AES
+
+  storage:
+    datastore: local
+
+  disk:
+    interface: scsi0
+    format: qcow2
+    iothread: true
+
+  interfaces:
+    net0:
+      model: e1000
+      mac_address: "BC:24:11:60:89:42"
+
+    net1:
+      model: e1000
+      mac_address: "BC:24:11:45:16:36"
+
+  agent:
+    enabled: true
+
+  tags:
+    - dc

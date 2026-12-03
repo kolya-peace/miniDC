@@ -1,0 +1,54 @@
+windows:
+  dc01:
+    vmid: 509
+    node: home-server
+    os: windows
+    role: server
+    managed_by: terraform
+
+    resources:
+      cores: 4
+      mem: 4096
+      disk: 60
+
+    clone:
+      source_vmid: 3000
+      full: true
+
+    interfaces:
+      net0:
+        model: virtio
+
+    agent:
+      enabled: true
+
+    tags:
+      - dc
+      - terraform
+
+  dc02:
+    vmid: 510
+    node: home-server
+    os: windows
+    role: server
+    managed_by: terraform
+
+    resources:
+      cores: 4
+      mem: 4096
+      disk: 60
+
+    clone:
+      source_vmid: 3000
+      full: true
+
+    interfaces:
+      net0:
+        model: virtio
+
+    agent:
+      enabled: true
+
+    tags:
+      - dc
+      - terraform
