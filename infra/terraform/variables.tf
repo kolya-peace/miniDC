@@ -10,3 +10,9 @@ variable "server_ip" {
   sensitive   = true
 }
 
+
+variable "ssh_public_key" {
+  description = "Existing public SSH key for cloud-init Linux users"
+  type        = string
+  nullable    = false
+}

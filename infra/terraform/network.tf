@@ -1,19 +1,16 @@
-resource "proxmox_network_linux_bridge" "vmbr101" {
-  node_name  = "home-server"
-  name       = "vmbr101"
-  address    = "172.16.0.254/24"
-  comment    = "DC-NAT"
-  vlan_aware = true
-}
-resource "proxmox_network_linux_bridge" "vmbr102" {
-  node_name  = "home-server"
-  name       = "vmbr102"
-  comment    = "OPNsense --> GNS3"
-  vlan_aware = true
-}
-resource "proxmox_network_linux_bridge" "vmbr103" {
-  node_name  = "home-server"
-  name       = "vmbr103"
-  comment    = "ServerLAN"
-  vlan_aware = true
+resource "proxmox_network_linux_bridge" "bridges" {
+  for_each = {
+    for name, bridge in local.bridges : name => bridge
+    if bridge.managed_by == "terraform"
+  }
+
+  node_name  = each.value.node
+  name       = each.key
+  address    = each.value.address
+  comment    = each.value.comment
+  vlan_aware = each.value.vlan_aware
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }

@@ -5,122 +5,120 @@ linux:
     os: debian
     role: automation
     managed_by: terraform
-
     resources:
       cores: 2
       mem: 2048
       disk: 30
-
     clone:
       source_vmid: 1000
       full: false
-
     interfaces:
       net0:
         model: virtio
-
+        bridge: vmbr102
+        vlan: 20
+        ipv4:
+          mode: static
+          address: 10.10.20.20/24
+          gateway: 10.10.20.1
     initialization:
       username: user
-
     tags:
-      - dc
-      - terraform
-
+    - dc
+    - terraform
+    storage:
+      datastore: local
   srv-lnx01:
     vmid: 512
     node: home-server
     os: debian
     role: server
     managed_by: terraform
-
     resources:
       cores: 2
       mem: 2048
       disk: 30
-
     clone:
       source_vmid: 1000
       full: false
-
     interfaces:
       net0:
         model: virtio
-
+        bridge: vmbr102
+        vlan: 20
+        ipv4:
+          mode: static
+          address: 10.10.20.21/24
+          gateway: 10.10.20.1
     initialization:
       username: user
-
     tags:
-      - dc
-      - terraform
-
+    - dc
+    - terraform
+    storage:
+      datastore: local
   cl-lin01:
     vmid: 520
     node: home-server
     os: debian
     role: workstation
     managed_by: terraform
-
     resources:
       cores: 2
       mem: 2048
       disk: 30
-
     clone:
       source_vmid: 1000
       full: false
-
     interfaces:
       net0:
         model: virtio
-
+        bridge: vmbr102
+        vlan: 80
+        ipv4:
+          mode: dhcp
+          address: dhcp
+          gateway: null
     initialization:
       username: user
-
     tags:
-      - dc
-      - terraform
-
+    - dc
+    - terraform
+    storage:
+      datastore: local
   grafana:
     vmid: 198
     node: home-server
     role: monitoring
     managed_by: manual
-
     resources:
       cores: 1
       mem: 1024
       disk: 30
-
     tags:
-      - mon
-      - prod
-
+    - mon
+    - prod
   zabbix:
     vmid: 199
     node: home-server
     role: monitoring
     managed_by: manual
-
     resources:
       cores: 1
       mem: 1024
       disk: 30
-
     tags:
-      - mon
-      - prod
-
+    - mon
+    - prod
   gns3:
     vmid: 500
     node: home-server
     role: network_lab
     managed_by: manual
-
     resources:
       cores: 4
       mem: 7000
       disk: 20
-
     tags:
-      - dc
-      - terraform
+    - dc
+    - terraform
