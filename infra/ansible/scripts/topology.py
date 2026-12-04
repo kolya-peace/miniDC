@@ -5,7 +5,7 @@ from pathlib import Path
 
 import yaml
 
-TOPOLOGY = Path(__file__).resolve().parent.parent.parent / "topology.yml"
+TOPOLOGY = Path(__file__).resolve().parent.parent.parent / "topology.yaml"
 OS_GROUP = {"debian": "linux", "windows": "windows", "opnsense": "firewall"}
 
 
