@@ -23,6 +23,7 @@ bridges:
     vlan_aware: true
     managed_by: terraform
     address: null
+    comment: experimental bridge
   srv_lnx01:
     node: home-server
     role: experimental
