@@ -44,7 +44,7 @@ linux:
     interfaces:
       net0:
         model: virtio
-        bridge: vmbr102
+        bridge: srv-lnx01
         vlan: 20
         ipv4:
           mode: static
@@ -73,7 +73,7 @@ linux:
     interfaces:
       net0:
         model: virtio
-        bridge: vmbr102
+        bridge: cl-lin01
         vlan: 80
         ipv4:
           mode: dhcp

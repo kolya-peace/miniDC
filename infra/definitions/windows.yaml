@@ -15,7 +15,7 @@ windows:
     interfaces:
       net0:
         model: virtio
-        bridge: vmbr102
+        bridge: dc01
         vlan: 20
         ipv4:
           mode: guest_managed
@@ -42,7 +42,7 @@ windows:
     interfaces:
       net0:
         model: virtio
-        bridge: vmbr102
+        bridge: dc02
         vlan: 20
         ipv4:
           mode: guest_managed
