@@ -21,7 +21,7 @@ resource "proxmox_cloned_vm" "windows_vms" {
     net0 = {
       bridge = each.value.interfaces.net0.bridge
       model  = each.value.interfaces.net0.model
-      tag    = each.value.interfaces.net0.vlan
+      tag    = null
       firewall = false
     }
   }
