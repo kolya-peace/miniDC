@@ -23,31 +23,31 @@ bridges:
     vlan_aware: true
     managed_by: terraform
     address: null
-  srv-lnx01:
+  srv_lnx01:
     node: home-server
     role: experimental
-    vlan_aware: true
+    vlan_aware: false
     managed_by: terraform
     address: null
     comment: gns3 bridge
-  cl-lin01:
+  cl_lin01:
     node: home-server
     role: experimental
-    vlan_aware: true
+    vlan_aware: false
     managed_by: terraform
     address: null
     comment: gns3 bridge
   dc01:
     node: home-server
     role: experimental
-    vlan_aware: true
+    vlan_aware: false
     managed_by: terraform
     address: null
     comment: gns3 bridge
   dc02:
     node: home-server
     role: experimental
-    vlan_aware: true
+    vlan_aware: false
     managed_by: terraform
     address: null
     comment: gns3 bridge
