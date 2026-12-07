@@ -33,7 +33,7 @@ resource "proxmox_virtual_environment_vm" "linux_vms" {
   network_device {
     bridge  = each.value.interfaces.net0.bridge
     model   = each.value.interfaces.net0.model
-    vlan_id = each.value.interfaces.net0.vlan
+    vlan_id = null
     firewall = false
   }
 
