@@ -23,7 +23,31 @@ bridges:
     vlan_aware: true
     managed_by: terraform
     address: null
-    comment: ServerLAN
+  srv-lnx01:
+    node: home-server
+    role: experimental
+    vlan_aware: true
+    managed_by: terraform
+    address: null
+  cl-lin01:
+    node: home-server
+    role: experimental
+    vlan_aware: true
+    managed_by: terraform
+    address: null
+  dc01:
+    node: home-server
+    role: experimental
+    vlan_aware: true
+    managed_by: terraform
+    address: null
+  dc02:
+    node: home-server
+    role: experimental
+    vlan_aware: true
+    managed_by: terraform
+    address: null
+ 
   vmbr1:
     node: home-server
     role: gitlab_attachment
