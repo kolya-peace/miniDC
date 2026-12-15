@@ -41,3 +41,4 @@ firewalls:
       enabled: true
     tags:
     - dc
+    - terraform

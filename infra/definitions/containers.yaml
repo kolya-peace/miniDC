@@ -27,7 +27,9 @@ containers:
           mode: static
           address: 10.10.20.100/24
           gateway: 10.10.20.1
-    tags: []
+    tags:
+      - dc
+      - terraform
     operating_system:
       template_file_id: ''
       type: debian
