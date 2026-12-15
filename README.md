@@ -19,7 +19,7 @@
 
 ## Организация репозитория
 
-- `infra/topology.yml` — общие параметры инфраструктуры.
+- `infra/topology.yaml` — общие параметры инфраструктуры.
 - `infra/terraform/` — ресурсы Proxmox и настройки providers.
 - `infra/ansible/` — inventory, playbooks и roles для конфигурации систем.
 - `network/` — сетевая часть: шаблоны, обезличенные примеры и проекты GNS3.
