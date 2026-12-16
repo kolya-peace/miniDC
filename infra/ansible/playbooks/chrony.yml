@@ -1,0 +1,7 @@
+---
+- name: Подготовить сервер времени
+  hosts: linux
+  become: true
+
+  roles:
+    - chrony
