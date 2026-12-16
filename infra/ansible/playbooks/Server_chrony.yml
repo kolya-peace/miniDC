@@ -1,0 +1,18 @@
+---
+- name: Configure chrony servers
+  hosts: all
+  become: true
+
+  vars:
+    clients_ntp_network: "10.10.20.0/24"
+    chrony_config_template: server.conf.j2
+
+  pre_tasks:
+    - name: Hosts limit
+      ansible.builtin.assert:
+        that:
+          - ansible_limit is defined
+          - ansible_limit | default('') | length>0
+        fail_msg: "Укажите целевые хосты через --limit"
+  roles:
+    - chrony

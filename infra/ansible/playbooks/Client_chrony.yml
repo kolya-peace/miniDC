@@ -1,0 +1,21 @@
+---
+- name: Configure chrony servers
+  hosts: all:!{{ srv_host }}
+  become: true
+
+  vars:
+    srv_host: "srv-lin01"
+    srv_address: "10.10.20.21"
+    chrony_config_template: client.conf.j2
+
+  pre_tasks:
+    - name: Hosts limit
+      ansible.builtin.assert:
+        that:
+          - ansible_limit is defined
+          - ansible_limit | default('') | length>0
+        fail_msg: "Укажите целевые хосты через --limit"
+
+  roles:
+    - chrony
+
