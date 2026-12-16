@@ -76,9 +76,9 @@ linux:
         bridge: vmbr102
         vlan: 20
         ipv4:
-          mode: dhcp
-          address: dhcp
-          gateway: null
+          mode: static
+          address: 10.10.20.25/24
+          gateway: 10.10.20.1
     initialization:
       username: user
     tags:
