@@ -1,0 +1,43 @@
+#SPDX-License-Identifier: MIT-0
+---
+- name: Install chrony
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+    update_cache: true
+  when: ansible_facts['virtualization_type'] != 'lxc'
+- name: Deploy chrony configuration file
+  ansible.builtin.template:
+    src: "{{ chrony_config_template }}"
+    dest: /etc/chrony/.ansible-candidate.conf
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Validate chrony configuration candidate
+  ansible.builtin.command:
+    argv:
+      - chronyd
+      - -p
+      - -f
+      - /etc/chrony/.ansible-candidate.conf
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Install validated chrony configuration
+  ansible.builtin.copy:
+    src: /etc/chrony/.ansible-candidate.conf
+    dest: /etc/chrony/chrony.conf
+    remote_src: true
+    owner: root
+    group: root
+    mode: preserve
+  notify: chrony | restart service
+  when: not ansible_check_mode
+
+- name: Running chrony and Enabled
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true
+  when: ansible_facts['virtualization_type'] != 'lxc'

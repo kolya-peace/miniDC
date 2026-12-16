@@ -1,0 +1,7 @@
+# Configured ansible. Role - chrony
+
+# Remote base ntp server.
+pool pool.ntp.org iburst
+
+# allow NTP-requests for clients network.
+allow {{ clients_ntp_network }}
